@@ -1,0 +1,380 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Credit Score SA - Alternative Credit Scoring</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <h1>CreditScore SA</h1>
+                <p class="tagline">Fair credit scoring for all South Africans</p>
+            </div>
+            <nav id="main-nav" style="display: none;">
+                <span id="user-name"></span>
+                <button id="logout-btn" class="btn-secondary">Logout</button>
+            </nav>
+        </header>
+
+        <!-- Login/Register Section -->
+        <div id="auth-section" class="section">
+            <div class="auth-container">
+                <div class="auth-tabs">
+                    <button class="tab-btn active" data-tab="login">Login</button>
+                    <button class="tab-btn" data-tab="register">Register</button>
+                </div>
+
+                <!-- Login Form -->
+                <div id="login-form" class="auth-form active">
+                    <h2>Welcome Back</h2>
+                    <form id="login">
+                        <div class="form-group">
+                            <label for="login-email">Email</label>
+                            <input type="email" id="login-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">Password</label>
+                            <input type="password" id="login-password" required>
+                        </div>
+                        <button type="submit" class="btn-primary">Login</button>
+                        <div class="forgot-password-link">
+                            <a href="#" id="forgot-password-link">Forgot Password?</a>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Password Reset Form -->
+                <div id="reset-form" class="auth-form">
+                    <h2>Reset Password</h2>
+                    <p class="reset-info">Enter your email and SA ID number to reset your password</p>
+                    <form id="password-reset">
+                        <div class="form-group">
+                            <label for="reset-email">Email</label>
+                            <input type="email" id="reset-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reset-id">South African ID Number</label>
+                            <input type="text" id="reset-id" pattern="[0-9]{13}" placeholder="13-digit ID number" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reset-new-password">New Password</label>
+                            <input type="password" id="reset-new-password" minlength="6" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reset-confirm-password">Confirm New Password</label>
+                            <input type="password" id="reset-confirm-password" minlength="6" required>
+                        </div>
+                        <button type="submit" class="btn-primary">Reset Password</button>
+                        <div class="back-to-login">
+                            <a href="#" id="back-to-login-link">Back to Login</a>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Register Form -->
+                <div id="register-form" class="auth-form">
+                    <h2>Create Account</h2>
+                    <form id="register">
+                        <div class="form-group">
+                            <label for="reg-fullname">Full Name</label>
+                            <input type="text" id="reg-fullname" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-id">South African ID Number</label>
+                            <input type="text" id="reg-id" pattern="[0-9]{13}" placeholder="13-digit ID number" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-phone">Phone Number (optional)</label>
+                            <input type="tel" id="reg-phone">
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-email">Email</label>
+                            <input type="email" id="reg-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-password">Password</label>
+                            <input type="password" id="reg-password" minlength="6" required>
+                        </div>
+                        <button type="submit" class="btn-primary">Register</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Section -->
+        <div id="dashboard-section" class="section" style="display: none;">
+            <div class="dashboard-header">
+                <h2>My Dashboard</h2>
+            </div>
+
+            <div id="score-display" class="score-card" style="display: none;">
+                <h3>Your Credit Score</h3>
+                <div class="score-value" id="score-value">-</div>
+                <div class="risk-category" id="risk-category">-</div>
+                <div class="score-details">
+                    <div class="detail-item">
+                        <span class="label">Status:</span>
+                        <span id="approval-status">-</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="label">Max Loan Amount:</span>
+                        <span id="max-loan">-</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="label">Last Updated:</span>
+                        <span id="last-updated">-</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="financial-health" class="financial-health-card" style="display: none;">
+                <h3>Your Financial Health</h3>
+                <div class="health-metrics">
+                    <div class="health-metric">
+                        <div class="metric-label">Debt-to-Income Ratio</div>
+                        <div class="metric-bar">
+                            <div class="metric-fill" id="dti-fill"></div>
+                        </div>
+                        <div class="metric-value" id="dti-value">-</div>
+                    </div>
+                    <div class="health-metric">
+                        <div class="metric-label">Monthly Disposable Income</div>
+                        <div class="metric-value-large" id="disposable-income">-</div>
+                    </div>
+                    <div class="health-metric">
+                        <div class="metric-label">Savings Rate</div>
+                        <div class="metric-bar">
+                            <div class="metric-fill savings" id="savings-fill"></div>
+                        </div>
+                        <div class="metric-value" id="savings-rate">-</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-actions">
+                <button id="new-application-btn" class="btn-primary">Apply for Credit Assessment</button>
+                <button id="view-history-btn" class="btn-secondary">View Application History</button>
+            </div>
+
+            <!-- Application History -->
+            <div id="history-section" style="display: none;">
+                <h3>Application History</h3>
+                <div id="applications-list"></div>
+            </div>
+        </div>
+
+        <!-- Application Form Section -->
+        <div id="application-section" class="section" style="display: none;">
+            <div class="application-header">
+                <h2>Credit Assessment Application</h2>
+                <p>Please provide accurate information for the best assessment</p>
+            </div>
+
+            <form id="credit-application">
+                <div class="form-section">
+                    <h3>Income & Employment</h3>
+
+                    <div class="form-group">
+                        <label for="monthly-income">Monthly Income (ZAR)</label>
+                        <input type="number" id="monthly-income" min="0" step="0.01" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="employment-status">Employment Status</label>
+                        <select id="employment-status" required>
+                            <option value="">Select...</option>
+                            <option value="full-time">Full-time Employed</option>
+                            <option value="part-time">Part-time Employed</option>
+                            <option value="self-employed">Self-employed</option>
+                            <option value="contract">Contract Worker</option>
+                            <option value="unemployed">Unemployed</option>
+                            <option value="student">Student</option>
+                            <option value="retired">Retired</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="employment-duration">Employment Duration (months)</label>
+                        <input type="number" id="employment-duration" min="0" required>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>Living Situation</h3>
+
+                    <div class="form-group">
+                        <label for="rent-or-own">Housing Status</label>
+                        <select id="rent-or-own" required>
+                            <option value="">Select...</option>
+                            <option value="own">Own Property</option>
+                            <option value="rent">Renting</option>
+                            <option value="family">Living with Family</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="monthly-expenses">Monthly Expenses (ZAR)</label>
+                        <input type="number" id="monthly-expenses" min="0" step="0.01" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="existing-debt">Existing Monthly Debt Payments (ZAR)</label>
+                        <input type="number" id="existing-debt" min="0" step="0.01" value="0">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dependents">Number of Dependents</label>
+                        <input type="number" id="dependents" min="0" value="0">
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>Banking & Savings</h3>
+
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="has-bank-account">
+                            I have a bank account
+                        </label>
+                    </div>
+
+                    <div class="form-group" id="bank-age-group" style="display: none;">
+                        <label for="bank-account-age">Bank Account Age (months)</label>
+                        <input type="number" id="bank-account-age" min="0" value="0">
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="has-savings">
+                            I have savings
+                        </label>
+                    </div>
+
+                    <div class="form-group" id="savings-group" style="display: none;">
+                        <label for="savings-amount">Savings Amount (ZAR)</label>
+                        <input type="number" id="savings-amount" min="0" step="0.01" value="0">
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="mobile-money">
+                            I use mobile money services (e.g., e-wallet)
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>Payment History</h3>
+
+                    <div class="form-group">
+                        <label for="utility-payment">Utility Payment History (Electricity, Water, etc.)</label>
+                        <select id="utility-payment" required>
+                            <option value="">Select...</option>
+                            <option value="excellent">Excellent - Always on time</option>
+                            <option value="good">Good - Mostly on time</option>
+                            <option value="fair">Fair - Sometimes late</option>
+                            <option value="poor">Poor - Often late</option>
+                            <option value="none">No utility bills in my name</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="rent-payment">Rent Payment History</label>
+                        <select id="rent-payment" required>
+                            <option value="">Select...</option>
+                            <option value="excellent">Excellent - Always on time</option>
+                            <option value="good">Good - Mostly on time</option>
+                            <option value="fair">Fair - Sometimes late</option>
+                            <option value="poor">Poor - Often late</option>
+                            <option value="none">Not applicable</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>Education</h3>
+
+                    <div class="form-group">
+                        <label for="education-level">Highest Education Level</label>
+                        <select id="education-level" required>
+                            <option value="">Select...</option>
+                            <option value="postgraduate">Postgraduate Degree</option>
+                            <option value="university">University Degree</option>
+                            <option value="diploma">Diploma/Certificate</option>
+                            <option value="matric">Matric (Grade 12)</option>
+                            <option value="some-high-school">Some High School</option>
+                            <option value="primary">Primary School</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" id="cancel-application" class="btn-secondary">Cancel</button>
+                    <button type="submit" class="btn-primary">Submit Application</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Result Section -->
+        <div id="result-section" class="section" style="display: none;">
+            <div class="result-card">
+                <h2>Credit Assessment Result</h2>
+
+                <div class="result-score">
+                    <div class="score-circle">
+                        <div class="score-number" id="result-score">-</div>
+                        <div class="score-label">Credit Score</div>
+                    </div>
+                </div>
+
+                <div class="result-details">
+                    <div class="result-item">
+                        <span class="label">Risk Category:</span>
+                        <span id="result-risk" class="value">-</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="label">Application Status:</span>
+                        <span id="result-approved" class="value">-</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="label">Maximum Loan Amount:</span>
+                        <span id="result-max-loan" class="value">-</span>
+                    </div>
+                </div>
+
+                <div class="score-breakdown" id="score-breakdown">
+                    <h4>Score Breakdown</h4>
+                    <div id="breakdown-details"></div>
+                </div>
+
+                <div class="improvement-tips" id="improvement-tips" style="display: none;">
+                    <h4>How to Improve Your Score</h4>
+                    <p class="tips-intro">Here are personalized actions you can take to improve your credit score:</p>
+                    <div id="tips-list"></div>
+                </div>
+
+                <div class="result-actions">
+                    <button id="back-to-dashboard" class="btn-primary">Back to Dashboard</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Overlay -->
+        <div id="loading" class="loading" style="display: none;">
+            <div class="spinner"></div>
+            <p>Processing...</p>
+        </div>
+
+        <!-- Message Toast -->
+        <div id="message-toast" class="toast"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
